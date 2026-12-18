@@ -18,11 +18,11 @@ INSERT INTO expense_categories (category_name, description) VALUES
     ('Cleaning & Supplies', 'Sanitizers, towels, and hygiene consumables');
 
 -- 3. Members (4 members)
-INSERT INTO members (full_name, email, phone, join_date, status) VALUES
-    ('Alex Mercer', 'alex.mercer@example.com', '+49 170 1110001', '2026-09-01', 'active'),
-    ('Priya Nair', 'priya.nair@example.com', '+49 170 1110002', '2026-10-15', 'active'),
-    ('Jonas Weber', 'jonas.weber@example.com', '+49 170 1110003', '2026-08-10', 'active'),
-    ('Sofia Rossi', 'sofia.rossi@example.com', '+49 170 1110004', '2026-07-20', 'inactive');
+INSERT INTO members (plan_id, full_name, email, phone, join_date, status) VALUES
+    (3, 'Alex Mercer', 'alex.mercer@example.com', '+49 170 1110001', '2026-09-01', 'active'),
+    (2, 'Priya Nair', 'priya.nair@example.com', '+49 170 1110002', '2026-10-15', 'active'),
+    (2, 'Jonas Weber', 'jonas.weber@example.com', '+49 170 1110003', '2026-08-10', 'active'),
+    (1, 'Sofia Rossi', 'sofia.rossi@example.com', '+49 170 1110004', '2026-07-20', 'inactive');
 
 -- 4. Membership Payments (4 payment records matching report statuses & periods)
 INSERT INTO membership_payments (
