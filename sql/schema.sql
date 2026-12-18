@@ -28,12 +28,17 @@ CREATE TABLE IF NOT EXISTS expense_categories (
 -- 2. Core Member Entity
 CREATE TABLE IF NOT EXISTS members (
     member_id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    plan_id INT UNSIGNED NOT NULL,
     full_name VARCHAR(120) NOT NULL,
     email VARCHAR(150) NOT NULL UNIQUE,
     phone VARCHAR(30) NULL,
     join_date DATE NOT NULL,
     status VARCHAR(20) NOT NULL DEFAULT 'active',
     created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    CONSTRAINT fk_members_plan
+        FOREIGN KEY (plan_id) REFERENCES membership_plans (plan_id)
+        ON UPDATE CASCADE
+        ON DELETE RESTRICT,
     CONSTRAINT chk_members_status CHECK (status IN ('active', 'inactive', 'suspended'))
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
@@ -89,7 +94,10 @@ CREATE TABLE IF NOT EXISTS operating_expenses (
     CONSTRAINT chk_expenses_amount_positive CHECK (amount > 0)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- 4. Secondary Indexes (matching Section 2.3 of the report)
+-- 4. Secondary Indexes
+CREATE INDEX idx_members_plan
+    ON members (plan_id);
+
 CREATE INDEX idx_members_status
     ON members (status);
 
