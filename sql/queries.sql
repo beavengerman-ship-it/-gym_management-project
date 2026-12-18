@@ -45,7 +45,7 @@ SELECT
     m.full_name,
     MAX(p.payment_date) AS last_payment_date,
     DATEDIFF('2026-12-16', MAX(p.payment_date)) AS days_since_last_payment,
-    COALESCE(SUM(p.amount), 0.00) AS total_paid_eur
+    COALESCE(SUM(p.amount_paid), 0.00) AS total_paid_eur
 FROM members m
 LEFT JOIN membership_payments p ON p.member_id = m.member_id
 GROUP BY m.member_id, m.full_name
@@ -66,7 +66,7 @@ SELECT
     COALESCE(e.operating_expenses, 0.00) AS operating_expenses_eur,
     COALESCE(f.collected_fees, 0.00) - COALESCE(e.operating_expenses, 0.00) AS net_balance_eur
 FROM
-    (SELECT SUM(amount) AS collected_fees
+    (SELECT SUM(amount_paid) AS collected_fees
      FROM membership_payments
      WHERE payment_date >= '2026-12-01' AND payment_date < '2027-01-01') f
 CROSS JOIN
